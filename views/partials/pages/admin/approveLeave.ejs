@@ -1,0 +1,23 @@
+<h2>Leave Requests</h2>
+
+<div id="leaverequestlist">
+  <% leave.forEach((leave)=>{ %>
+<div class="leaverequest" style="height:<%=leave.status!='Pending'&&'190px'%>" id="<%=leave._id%>">
+  <div>
+    <p>Name:<%=leave.teachername%></p>
+    <p class="status"><%=leave.status%></p>
+  </div>
+  
+  <p>Reason:<%=leave.reason%></p>
+  <p>Subject:<%=leave.subject%></p>
+  <p>Coursecode:<%=leave.courseCode%></p>
+  <p>Leaver from:<%=leave.from%> to <%=leave.to%></p>
+  <div class="optdiv" style="display:<%=leave.status!='Pending'?'none':'flex'%>">
+ <button onclick="updateLeave('approve', '<%= leave._id %>')">Approve</button>
+<button onclick="updateLeave('reject', '<%= leave._id %>')">Reject</button>
+
+  </div>
+</div>
+<% }) %>
+
+</div>

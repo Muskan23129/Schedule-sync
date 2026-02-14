@@ -1,0 +1,31 @@
+<% let days=["sunday","Monday","Tuseday","Wednesday","Thursday","Friday","Saturday"] %>
+
+<% user.leaveList.forEach((leave)=>{ %>
+            <div class="approveleave" id="<%=leave._id%>">
+              <p>Teacher:<%=leave.teachername%></p>
+              <p>Leave:From: <%=leave.from%>- to:<%=leave.to%></p>
+              <p>Reason:<%=leave.reason%></p>
+              <p>Subject:<%=leave.subject%></p>
+              <select class="daytoadjust">
+                <option  selected hidden disabled>Select Day To Adjust</option>
+          
+<% 
+  let i = leave.leavefrom;
+  while (true) {
+%>
+<% if(i!=0){ %>
+<option id="<%=leave._id%>" value="<%=i%>"><%=days[i]%></option>
+<% } %>
+
+
+  <% if(i === leave.leaveto) break; %>
+  <% i = (i + 1) % 7; %>
+<% } %>
+
+              </select>
+            </div>
+
+
+<%})%>
+
+

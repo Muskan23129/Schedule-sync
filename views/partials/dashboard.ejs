@@ -1,0 +1,81 @@
+
+<div id="msg" style="<%= msg ? 'display: flex' : 'display: none' %>">
+      <p id="text"><%=msg%></p>
+      <button id="cross">X</button>
+      <p id="animation"></p>
+      </div>
+ <section id="todaywork">
+        <div>
+          <i class="fa-solid fa-calendar-days"></i>
+<div>
+          <p class="lectureno">2</p>
+          <p class="workdetails">Total Lectures</p>
+          </div>
+        </div>
+        <div>
+      <i class="fa-regular fa-clock"></i>
+      <div>
+          <p class="lectureno">2</p>
+          <p class="workdetails">Lectures Left</p>
+          </div>
+        </div>
+        <div>
+          <i class="fa-regular fa-square-check"></i>
+<div>
+          <p class="lectureno">0</p>
+          <p class="workdetails">Lectures Done</p>
+          </div>
+        </div>
+      </section> 
+      <%if(isAdmin) { %>
+          
+      <section id="dashboarddetails">
+        
+        <h1>On Leave Faculty</h1>
+
+        <div id="approveleavelist">
+          <select name="teacher" id="addjustteacher">
+            <option disabled selected style="display: none;">select the teacher</option>
+          <%userleave.forEach((user)=>{%>
+            
+            <option value="<%=user._id%>"><%=user.username%></option>
+         <%})%>
+         
+          </select>
+          <div id="leaveshow">
+
+          </div>
+                </div>
+      </section>
+      <% } else { %>
+         
+        <section id="teacherwork">
+          <div id="addjustment">
+            <h3>Upcoming Adjustment's</h3></div>
+          <div id="todaySchedule"><h3>Today's Schedules</h3></div>
+          <div id="todayrequests">
+            <h3>Adjustment Proposals</h3>
+            <div id="teacherlist">
+               <% const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];%>
+      <%lecturerequestcometoteacher.leaveLectureRequestCome.forEach((leavereq)=>{%>
+<div class="teacher" id="<%=leavereq._id%>">
+  <div>
+    <p><%=days[leavereq.lecture.day]%></p>
+    <p class="status"><%=leavereq.status%></p>
+  </div>
+     <p>lecture:<%=leavereq.lecture.lectureNo%></p>
+  <p>From:<%=leavereq.from.username%></p>
+  <p>Subject:<%=leavereq.lecture.subject%></p>
+  <div class="optdiv"><button>
+    Accept
+  </button><button>
+    Reject
+  </button></div>
+</div>
+        <%})%>
+        <%} %>
+            </div>
+          </div>
+        </section>
+
+        

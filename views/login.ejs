@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Schedule Sync</title>
+    <link rel="stylesheet" href="/css/loginsignup.css" />
+  </head>
+  <body>
+  
+ <div id="msg" style="<%= msg ? 'display: flex' : 'display: none' %>">
+      <p id="text"><%=msg%></p>
+      <button id="cross">X</button>
+      <p id="animation"></p>
+      </div>
+  
+    <div class="container">
+      <h1>Schedule Sync</h1>
+      <h2>Login</h2>
+      <form action="/login" method="post"> 
+        <input type="text" placeholder="Username / Admin Name" name="username" required />
+        <input type="password" placeholder="Password" name="password" required />
+        <button type="submit">Login</button>
+      </form>
+      <p class="switch-link">Don't have an account? <a href="/">Sign up</a></p>
+    </div>
+    <script src="/javascript/frontend.js"></script>
+  </body>
+</html>

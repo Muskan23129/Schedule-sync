@@ -1,0 +1,43 @@
+ <div id="msg" style="<%= msg ? 'display: flex' : 'display: none' %>">
+      <p id="text"><%=msg%></p>
+      <button id="cross">X</button>
+      <p id="animation"></p>
+      </div>
+<section class="form">
+  <h2>Apply for leave</h2>
+  <form id="applyleaveform" >
+    <input type="text" placeholder="Teacher Name" name="teachername" value="<%=leaves?leaves.username:''%>" />
+    <textarea placeholder="Reason For Leave" rows="4" name="reason"></textarea>
+    <div>
+    <input type="date" name="from"/>
+    <input type="date" name="to"/>
+    <input type="text" placeholder="Enter subject" name="subject"/>
+    <input type="text" placeholder="Course-code" name="courseCode"/>
+    </div>
+    <input type="submit" id="applyleavebtn" value="Submit leave">
+  </form>
+
+  <h2>Your Leave Requests</h2>
+  
+  <div id="listitem">
+<% if(leaves.leaveList && leaves.leaveList.length > 0) { %>
+  <% for(let i = 0; i < leaves.leaveList.length; i++) { %>
+    <div class="list">
+      <p class="name"><b>Name</b>: <%= leaves.username %></p>
+      <p class="reason"><b>Reason</b>: <%= leaves.leaveList[i].reason %></p>
+      <p class="from"><b>From</b>: <%= leaves.leaveList[i].from %></p>
+      <p class="to"><b>To</b>: <%= leaves.leaveList[i].to %></p>
+      <p class="subject"><b>Subject</b>: <%= leaves.leaveList[i].subject %></p>
+      <p class="courseCode"><b>Course Code</b>: <%= leaves.leaveList[i].courseCode %></p>
+      <p class="status"><b>Status</b>: <%= leaves.leaveList[i].status %></p>
+    </div>
+  <% } %>
+<% } else { %>
+  <p>No leave requests found.</p>
+<% } %>
+
+
+
+</div>
+</section>
+

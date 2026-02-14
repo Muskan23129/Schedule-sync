@@ -1,0 +1,62 @@
+    <aside>
+      <nav>
+        <h1>Schedule Sync</h1>
+        <div class="options">
+          <div class="option" id="dashboard">
+            <a href="/dashboard">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <p>Dashboard</p></a
+            >
+          </div>
+          <div class="option" id="calender">
+            <a href="/dashboard/calendar">
+              <i class="fa-solid fa-calendar-days"></i>
+              <p>Calender</p>
+              </a
+            >
+          </div>
+          <div class="option" id="leave">
+            <a href="">
+              <i class="fa-solid fa-door-open"></i>
+              <p id="leaveopttext"><%= isAdmin?"Approve":"Apply"%> leave</p></a
+            >
+          </div>
+          <div class="option" id="inbox">
+            <a href="/inbox"
+              ><i class="fa-solid fa-inbox"></i>
+              <p>Inbox</p></a
+            >
+          </div>
+        </div>
+        <div class="work">
+          <p>Current View</p>
+          <div class="workoptions">
+            <a href="">
+              <i class="fa-solid fa-briefcase"></i>
+              <p>Meetings</p>
+            </a>
+          </div>
+          <div class="workoptions">
+            <a href="">
+              <i class="fa-solid fa-cloud"></i>
+              <p>Scheduling</p>
+            </a>
+          </div>
+          <div class="upcomingmeeting">
+            <div>
+              <img src="/images/meet.png" alt="" />
+              <div>
+                <p>Upcoming Event</p>
+                <p id="umt">Meeting at 10 AM</p>
+              </div>
+            </div>
+            <div>
+              <p id="umst">8:45 <span>AM</span></p>
+              <i class="fa-solid fa-arrows-up-down"></i>
+              <p id="umet">10:45 <span>AM</span></p>
+            </div>
+            <a href="">Go to meet link</a>
+          </div>
+        </div>
+      </nav>
+    </aside>

@@ -1,0 +1,50 @@
+<h1>Adjustment List</h1>
+<form action="http://localhost:3000/dashboard/admin/adjreqtoteacher" method="post">
+<table class="table">
+  <thead>
+    <tr>
+      <th>Days / Time</th>
+      <% for (let i = 1; i <= 8; i++) { %>
+        <th>Period <%= i %></th>
+      <% } %>
+    </tr>
+  </thead>
+  <tbody>
+    <% 
+      const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const dayToNumber = {
+        "Monday": "1",
+        "Tuesday": "2",
+        "Wednesday": "3",
+        "Thursday": "4",
+        "Friday": "5",
+        "Saturday": "6"
+      };
+    %>
+
+    <% days.forEach(day => { 
+         const dayNum = dayToNumber[day];
+    %>
+      <tr>
+        <th><%= day %></th>
+        <% for (let i = 1; i <= 8; i++) { 
+             const teachers = adjustmentpossible[dayNum] && adjustmentpossible[dayNum][i] ? adjustmentpossible[dayNum][i] : [];
+        %>
+          <td>
+            <% if (teachers.length > 0) { %>
+              <select name="teacherSelect_<%= day %>_<%= i %>">
+                <% teachers.forEach(teacher => { %>
+                  <option value="<%= teacher._id %>"><%= teacher.username %></option>
+                <% }) %>
+              </select>
+            <% } else { %>
+              <!-- Empty cell -->
+            <% } %>
+          </td>
+        <% } %>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<input type="submit" id="adjustleaveforlectures">
+</form>

@@ -1,0 +1,57 @@
+<div class="calendar">
+  <h2>Time Table</h2>
+
+  <% if (isAdmin) { %>
+    <div class="calendaropt">
+      <label>
+        <select name="teacher" id="search">
+          <option value="" disabled selected style="display: none;">Select a teacher</option>
+          <% users.forEach(u => { %>
+            <option value="<%= u.username %>" <%= user && u.username === user.username ? "selected" : "" %>><%= u.username %></option>
+          <% }); %>
+        </select>
+      </label>
+      <button class="addTimeTable" id="<%= user ? user._id : '' %>">Add Time Table Details</button>
+    </div>
+  <% } %>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Days / Time</th>
+        <% for (let i = 1; i <= 8; i++) { %>
+          <th>Period <%= i %></th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% 
+        const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const normalized = day => day.toLowerCase();
+        const getLecture = (day, period) => {
+          return user && user.lectureList 
+            ? user.lectureList.find(lec => normalized(days[(lec.day)-1]) === normalized(day) && lec.lectureNo === period)
+            : null;
+        };
+      %>
+
+      <% days.forEach(day => { %>
+        <tr>
+          <th><%= day %></th>
+          <% for (let i = 1; i <= 8; i++) { 
+               const lecture = getLecture(day, i); 
+          %>
+            <td>
+              <% if (lecture) { %>
+                Subject:<%= lecture.subject %><br>
+                Room: <%= lecture.roomNo %>
+              <% } else { %>
+                <!-- Empty cell for no lecture -->
+              <% } %>
+            </td>
+          <% } %>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
