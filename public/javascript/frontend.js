@@ -1,4 +1,4 @@
-let url = "http://localhost:3000";
+let url = "https://schedule-sync-l8vo.onrender.com";
 let lecturetoaddjustlistdiv;
 let Admin=document.getElementById("leaveopttext");
 console.log(Admin);
